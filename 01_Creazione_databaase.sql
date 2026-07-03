@@ -20,7 +20,22 @@ use ScuolaDb;
 
 	sono tipi di dati utilizzati frequentemente in SQL Server.
 */
+CREATE TABLE DIM_Git
+(
+    StudenteId INT NOT NULL PRIMARY KEY IDENTITY(1,1),
+    Nome NVARCHAR(50) NOT NULL,
+    Cognome NVARCHAR(50) NOT NULL,
+    Email NVARCHAR(150) UNIQUE NULL,
+    CodiceFiscale CHAR(16) UNIQUE NOT NULL,
+    DataNascita DATE NULL,
+    Telefono NVARCHAR(20) UNIQUE NULL
+);
 
+-- select per visualizzare il record di una tabella 
+
+-- SELEZIONARE TUTTE LE COLONNE DELLA TABELLA STUDENTI
+SELECT *
+FROM DIM_Git;
 
 -- CREAZIONE DELLA TABELLA 
 
