@@ -1,0 +1,23 @@
+USE ScuolaDb;
+GO
+
+-- =============================================
+-- Author:		<DE RUBIS>
+-- Create date: <07/07/2026>
+-- Description:	<Restituisce la lista degli studenti senza valori nulli>
+-- =============================================
+CREATE PROCEDURE  sp_GetAllStudenti
+AS
+BEGIN
+       SELECT StudenteId as [Matricola],
+       Nome + ' ' + Cognome as [Nome Completo dello studente],
+       ISNULL(Email, 'Non definita') AS Email,
+       CodiceFiscale,
+       ISNULL(CONVERT(NVARCHAR, DataNascita, 109), 'N/D') as [Data di Nascita],
+       ISNULL(Telefono, 0) as Telefono
+       from Studenti ;
+    END
+GO
+
+-- Exceute the Procedure
+EXEC sp_GetAllStudenti;
